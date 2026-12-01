@@ -58,6 +58,11 @@ Function Setup()
 	Int damage = ApplyTrait(kTraitDamage, "Damage", damageMult, 0)
 	Int capacity = ApplyTrait(kTraitCapacity, "Capacity", 1.0, magBonus)
 
+	; Big Iron events (F4SE keeps the registration; repeating it on load is harmless).
+	BigIron.RegisterForPerkChanged(Self, "OnBigIronPerkChanged")
+	BigIron.RegisterForLevelIncrease(Self, "OnBigIronLevelIncrease")
+	BigIron.RegisterForLimbCrippled(Self, "OnBigIronLimbCrippled")
+
 	Int kills = BigIron.AuxVarGetFloat(Game.GetPlayer(), "BigIronExample_PistolKills") as Int
 	String msg = "Gunslinger active: 10mm damage " + damage + ", magazine " + capacity + ", " + kills + " kills so far"
 	Debug.Notification(msg)
@@ -79,4 +84,26 @@ Int Function ApplyTrait(Int aiTrait, String asKey, Float afMult, Int aiAdd)
 	BigIron.AuxVarSetFloat(Pistol, "Applied" + asKey, BigIron.GetWeaponTraitNumeric(Pistol, aiTrait))
 	BigIron.ModLogPrint(LogName, asKey + ": base " + base as Int + " -> " + target, 2)
 	Return target
+EndFunction
+
+; ---- Big Iron event callbacks ----------------------------------------------------------
+Function OnBigIronPerkChanged(Actor akActor, Perk akPerk, Int aiRank, Bool abAdded)
+	String verb = "lost"
+	If abAdded
+		verb = "gained"
+	EndIf
+	BigIron.ModLogPrint(LogName, "Perk " + verb + ": " + akPerk + " rank " + aiRank)
+	If abAdded
+		Debug.Notification("Big Iron saw a new perk: " + akPerk.GetName())
+	EndIf
+EndFunction
+
+Function OnBigIronLevelIncrease(Int aiNewLevel)
+	BigIron.ModLogPrint(LogName, "Reached level " + aiNewLevel)
+EndFunction
+
+Function OnBigIronLimbCrippled(ObjectReference akTarget, ActorValue akLimb, Bool abCrippled)
+	If abCrippled
+		BigIron.ModLogPrint(LogName, akTarget + " crippled " + akLimb)
+	EndIf
 EndFunction

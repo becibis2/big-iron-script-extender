@@ -6,13 +6,13 @@ edit the tables in that script, not this file.
 
 | Status | Count | Meaning |
 |---|---|---|
-| Ported | 186 | Implemented in BigIron.psc (Big Iron name in the last column) |
+| Ported | 189 | Implemented in BigIron.psc (Big Iron name in the last column) |
 | Vanilla/F4SE | 71 | FO4 or F4SE already does this; the column names the equivalent |
 | FNV-only | 262 | The system doesn't exist in FO4 (karma, casino, challenges, NV UI tiles...) |
-| Planned | 598 | Has an FO4 counterpart; to be reimplemented, grouped by area below |
+| Planned | 595 | Has an FO4 counterpart; to be reimplemented, grouped by area below |
 | PMM JIP | 359 | JIP function in an area owned by PMM JIP F4SE (companion plugin); not ported here |
 
-## Ported (186)
+## Ported (189)
 
 ### Actors & AI
 
@@ -31,6 +31,14 @@ edit the tables in that script, not this file.
 | Source | NVSE function | Big Iron / equivalent |
 |---|---|---|
 | JG | GetTextureMipMapCount | GetTextureMipMapCount |
+
+### Events
+
+| Source | NVSE function | Big Iron / equivalent |
+|---|---|---|
+| JG | SetJohnnyOnAddPerkEventHandler | event BigIron_OnPerkChanged |
+| JG | SetJohnnyOnLimbGoneEventHandler | event BigIron_OnLimbCrippled |
+| JG | SetJohnnyOnRemovePerkEventHandler | event BigIron_OnPerkChanged |
 
 ### Forms & data
 
@@ -245,7 +253,7 @@ edit the tables in that script, not this file.
 | JIP | SetWeaponSound | SetWeaponSound |
 | JG | SetWeaponWorldModelPath | SetWeaponModel |
 
-## Planned (598)
+## Planned (595)
 
 ### Actors & AI
 
@@ -353,13 +361,10 @@ edit the tables in that script, not this file.
 
 | Source | NVSE function | Big Iron / equivalent |
 |---|---|---|
-| JG | SetJohnnyOnAddPerkEventHandler |  |
 | JG | SetJohnnyOnCompleteQuestEventHandler |  |
 | JG | SetJohnnyOnCrosshairEventHandler |  |
 | JG | SetJohnnyOnFailQuestEventHandler |  |
 | JG | SetJohnnyOnKeyboardControllerSelectionChangeEventHandler |  |
-| JG | SetJohnnyOnLimbGoneEventHandler |  |
-| JG | SetJohnnyOnRemovePerkEventHandler |  |
 | JG | SetJohnnyOnRenderUpdateEventHandler |  |
 | JG | SetJohnnyOnSettingsUpdateEventHandler |  |
 | JG | SetJohnnyOnStopQuestEventHandler |  |

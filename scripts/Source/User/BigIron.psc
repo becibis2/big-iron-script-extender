@@ -402,3 +402,35 @@ Int Function GetTextureHeight(String asPath) Global Native
 Int Function GetTextureMipMapCount(String asPath) Global Native
 ; Compression FourCC, e.g. "DXT1", "DXT5", "DX10"; "" for uncompressed.
 String Function GetTextureFormat(String asPath) Global Native
+
+; ---- Events (F4SE external events) ----------------------------------------------------------
+; Subscribe a script (quest, alias, effect...) with the helpers below or with F4SE's
+; akReceiver.RegisterForExternalEvent(<event name>, <callback name>). F4SE keeps the
+; registration in its co-save. The callback is a Function on the receiving script:
+;
+;   "BigIron_OnPerkChanged"   Function X(Actor akActor, Perk akPerk, Int aiRank, Bool abAdded)
+;                              Player perks gained or lost (JG SetJohnnyOnAddPerk/OnRemovePerk).
+;   "BigIron_OnLimbCrippled"  Function X(ObjectReference akTarget, ActorValue akLimb, Bool abCrippled)
+;                              Any actor's limb crippled or restored (JG SetJohnnyOnLimbGone).
+;   "BigIron_OnLevelIncrease" Function X(Int aiNewLevel)
+;   "BigIron_OnLockPicked"    Function X()
+;   "BigIron_OnTerminalHacked" Function X(ObjectReference akTerminal)
+Function RegisterForPerkChanged(ScriptObject akReceiver, String asCallback) Global
+	akReceiver.RegisterForExternalEvent("BigIron_OnPerkChanged", asCallback)
+EndFunction
+Function RegisterForLimbCrippled(ScriptObject akReceiver, String asCallback) Global
+	akReceiver.RegisterForExternalEvent("BigIron_OnLimbCrippled", asCallback)
+EndFunction
+Function RegisterForLevelIncrease(ScriptObject akReceiver, String asCallback) Global
+	akReceiver.RegisterForExternalEvent("BigIron_OnLevelIncrease", asCallback)
+EndFunction
+Function RegisterForLockPicked(ScriptObject akReceiver, String asCallback) Global
+	akReceiver.RegisterForExternalEvent("BigIron_OnLockPicked", asCallback)
+EndFunction
+Function RegisterForTerminalHacked(ScriptObject akReceiver, String asCallback) Global
+	akReceiver.RegisterForExternalEvent("BigIron_OnTerminalHacked", asCallback)
+EndFunction
+; asEventName is one of the names above.
+Function UnregisterForBigIronEvent(ScriptObject akReceiver, String asEventName) Global
+	akReceiver.UnregisterForExternalEvent(asEventName)
+EndFunction

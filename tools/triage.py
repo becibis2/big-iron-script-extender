@@ -11,6 +11,9 @@ from pathlib import Path
 
 # NVSE name -> Big Iron name (phase 1, implemented).
 PORTED = {
+    "SetJohnnyOnAddPerkEventHandler": "event BigIron_OnPerkChanged",
+    "SetJohnnyOnRemovePerkEventHandler": "event BigIron_OnPerkChanged",
+    "SetJohnnyOnLimbGoneEventHandler": "event BigIron_OnLimbCrippled",
     "GetNumLevItems": "GetNumLevItems",
     "GetNthLevItem": "GetNthLevItem",
     "GetNthLevItemCount": "GetNthLevItemCount",

@@ -1,6 +1,7 @@
 #include "API.h"
 #include "AuxVars.h"
 #include "Dependencies.h"
+#include "Events.h"
 #include "Papyrus/Registry.h"
 
 namespace
@@ -16,6 +17,7 @@ namespace
 			break;
 		case F4SE::MessagingInterface::kGameDataReady:
 			REX::INFO("Game data ready");
+			BigIron::Events::Install();
 			break;
 		default:
 			break;

@@ -26,7 +26,8 @@ and PMM JIP status. The areas covered:
 - ingestibles, books, destruction data, factions, races, magic effects;
 - references, inventories, menus;
 - aux variables and ref-map arrays, both saved in the co-save;
-- BMP and DDS file readers.
+- BMP and DDS file readers;
+- 5 game events (perks, crippled limbs, level-ups, lock picks, terminal hacks).
 
 1. Install Big Iron (it ships `Scripts\Source\User\BigIron.psc`, so the Creation Kit finds it).
 2. Call the functions as globals from any script: `BigIron.GetINIFloat("Main:fMult", "MyMod")`.
@@ -46,6 +47,31 @@ with one start-game-enabled quest that:
 
 `python examples/Gunslinger/build.py --install` compiles it against the installed BigIron.psc
 and builds the ESL. The self-test (`cgf "BigIronTest.Run"` in the console) exercises every function.
+
+## Events
+
+Big Iron raises game events as F4SE external events. Subscribe any script instance and add a
+callback function with the matching parameters:
+
+```papyrus
+Event OnQuestInit()
+    BigIron.RegisterForPerkChanged(Self, "OnPerk")       ; or RegisterForExternalEvent
+EndEvent
+
+Function OnPerk(Actor akActor, Perk akPerk, Int aiRank, Bool abAdded)
+    Debug.Notification(akPerk.GetName() + " rank " + aiRank)
+EndFunction
+```
+
+| Event | Callback parameters | Replaces |
+|---|---|---|
+| `BigIron_OnPerkChanged` | `Actor, Perk, Int rank, Bool added` (player) | JG SetJohnnyOnAdd/RemovePerkEventHandler |
+| `BigIron_OnLimbCrippled` | `ObjectReference target, ActorValue limb, Bool crippled` | JG SetJohnnyOnLimbGoneEventHandler |
+| `BigIron_OnLevelIncrease` | `Int newLevel` | (new) |
+| `BigIron_OnLockPicked` | none | (new) |
+| `BigIron_OnTerminalHacked` | `ObjectReference terminal` | (new) |
+
+JIP LN's `SetOn...EventHandler` family is PMM JIP's area.
 
 ## Companion: PMM JIP F4SE
 

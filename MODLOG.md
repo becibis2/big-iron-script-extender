@@ -2,6 +2,28 @@
 
 Facts learned while building Big Iron. Newest first.
 
+## 2026-12-01: events
+
+- Events go out through F4SE's external-event registry
+  (`PapyrusInterface::GetExternalEventRegistrations`, then `IVirtualMachine::DispatchMethodCall`).
+  Scripts subscribe with `ScriptObject.RegisterForExternalEvent` (declared in F4SE's
+  ScriptObject.psc), so F4SE handles persistence.
+- **Perk changes.** `Actor` is a `BSTEventSource<PerkValueEvents::PerkValueChangedEvent>`; Big
+  Iron sinks it on the player. The layout (type at 0, ActorHandle at 4, perk at 8, rank at 0x10)
+  agrees between this CommonLibF4 and LucaDotGit/CommonLibF4.
+- **Crippled limbs.** `TESLimbCrippleEvent` is only forward-declared here. Its layout
+  (NiPointer target, ActorValueInfo* limb, bool crippled, bool partial; size 0x18) agrees
+  between LucaDotGit/CommonLibF4 and lelsliem/SUP_F4SE_AE. The source getter is Address Library
+  ID 2201847 (Luca's AE ID).
+- **Address Library format.** `version-1-11-240-0.bin` is a u64 count followed by (u64 id,
+  u64 offset) pairs. In it: 2201847 present, ViewCasterUpdateEvent singleton 4801601 present,
+  2694310 (NG-only) absent, known-good 2701395 present.
+- **Level-ups, lock picks, terminal hacks.** These use the `GetEventSource()`s already in
+  CommonLibF4 (`LevelIncrease`, `LocksPicked`, `TerminalHacked`).
+- **Not done: crosshair (JG OnCrosshair / JIP GetCrosshairRefEx).** It needs
+  `ViewCasterUpdateEvent` and `BSTValueEvent<ViewCasterUpdateData>` / `ViewCasterData`, which
+  aren't mapped in this CommonLibF4. The singleton ID is known (4801601).
+
 ## 2026-12-01: batches 2-5 (208 natives, 186 JIP/JG names covered)
 
 Added leveled lists, base containers, item/container sounds, game settings, time, descriptions,
