@@ -73,6 +73,8 @@ VANILLA = {
     "GetTimePlayed": "Game.QueryStat", "GameGetSecondsPassed": "Utility.GetCurrentRealTime",
     "ar_Cat": "Papyrus array .Add loop", "ListToArray": "FormList.GetArray (F4SE)",
     "StringToRef": "Game.GetFormFromFile", "RefToString": "F4SE Form.GetFormID",
+    "IsRaceInList": "FormList.HasForm(actor.GetRace())", "GetLeveledActorBase": "Actor.GetLeveledActorBase",
+    "GetCurrentStablePackage": "Actor.GetCurrentPackage",
 }
 
 # Systems that only exist in Fallout: New Vegas, or have no FO4 counterpart.

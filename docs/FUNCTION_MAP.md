@@ -7,10 +7,10 @@ edit the tables in that script, not this file.
 | Status | Count | Meaning |
 |---|---|---|
 | Ported | 58 | Implemented in BigIron.psc (Big Iron name in the last column) |
-| Vanilla/F4SE | 68 | FO4 or F4SE already does this; the column names the equivalent |
+| Vanilla/F4SE | 71 | FO4 or F4SE already does this; the column names the equivalent |
 | FNV-only | 264 | The system doesn't exist in FO4 (karma, casino, challenges, NV UI tiles...) |
 | Planned | 724 | Has an FO4 counterpart; to be reimplemented, grouped by area below |
-| PMM JIP | 362 | JIP function in an area owned by PMM JIP F4SE (companion plugin); not ported here |
+| PMM JIP | 359 | JIP function in an area owned by PMM JIP F4SE (companion plugin); not ported here |
 
 ## Ported (58)
 
@@ -888,7 +888,7 @@ edit the tables in that script, not this file.
 | JG | SetWeaponVATSTraitNumeric |  |
 | JG | SetWeaponWorldModelPath |  |
 
-## PMM JIP (362)
+## PMM JIP (359)
 
 ### Actors & AI
 
@@ -933,7 +933,6 @@ edit the tables in that script, not this file.
 | JIP | GetCombatStyleFlag | see pmm-jip-f4se |
 | JIP | GetCombatStyleTraitNumeric | see pmm-jip-f4se |
 | JIP | GetCombatTargets | see pmm-jip-f4se |
-| JIP | GetCurrentStablePackage | see pmm-jip-f4se |
 | JIP | GetDeathItem | see pmm-jip-f4se |
 | JIP | GetDetectedActors | see pmm-jip-f4se |
 | JIP | GetDetectingActors | see pmm-jip-f4se |
@@ -948,7 +947,6 @@ edit the tables in that script, not this file.
 | JIP | GetInterruptPackage | see pmm-jip-f4se |
 | JIP | GetKiller | see pmm-jip-f4se |
 | JIP | GetKillXP | see pmm-jip-f4se |
-| JIP | GetLeveledActorBase | see pmm-jip-f4se |
 | JIP | GetNthActorEffect | see pmm-jip-f4se |
 | JIP | GetNthEffectBase | see pmm-jip-f4se |
 | JIP | GetNthEffectTraitNumeric | see pmm-jip-f4se |
@@ -974,7 +972,6 @@ edit the tables in that script, not this file.
 | JIP | GetWaterFormEffect | see pmm-jip-f4se |
 | JIP | IsAnimPlayingEx | see pmm-jip-f4se |
 | JIP | IsIdlePlayingEx | see pmm-jip-f4se |
-| JIP | IsRaceInList | see pmm-jip-f4se |
 | JIP | IsSpellTargetAlt | see pmm-jip-f4se |
 | JIP | IsSpellTargetList | see pmm-jip-f4se |
 | JIP | LNSetActorTemplate | see pmm-jip-f4se |
@@ -1282,17 +1279,20 @@ edit the tables in that script, not this file.
 | JIP | SetSoundTraitNumeric | see pmm-jip-f4se |
 | JIP | StopSound | see pmm-jip-f4se |
 
-## Vanilla/F4SE (68)
+## Vanilla/F4SE (71)
 
 ### Actors & AI
 
 | Source | NVSE function | Big Iron / equivalent |
 |---|---|---|
+| JIP | GetCurrentStablePackage | Actor.GetCurrentPackage |
+| JIP | GetLeveledActorBase | Actor.GetLeveledActorBase |
 | JIP | GetNumEffects | F4SE MagicItem.GetMagicEffects |
 | JIP | HasPerkRank | Actor.HasPerk |
 | JIP | IsInCombatWith | Actor.GetCombatTarget |
 | JIP | IsInKillCam | Game.IsVATSPlaybackActive |
 | JIP | IsPCInCombat | Game.GetPlayer().IsInCombat |
+| JIP | IsRaceInList | FormList.HasForm(actor.GetRace()) |
 | JIP | KillActorAlt | Actor.Kill |
 | JIP | PlayIdleEx | Actor.PlayIdle |
 | JIP | PushActorAwayAlt | ObjectReference.PushActorAway |
