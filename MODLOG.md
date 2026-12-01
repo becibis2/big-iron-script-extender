@@ -2,6 +2,43 @@
 
 Facts learned while building Big Iron. Newest first.
 
+## 2026-12-01: batches 2-5 (208 natives, 186 JIP/JG names covered)
+
+Added leveled lists, base containers, item/container sounds, game settings, time, descriptions,
+file hashes, projectiles, explosions, ammo, more weapon data, ref-map arrays, array files, INI
+sections, forms by type, keywords, equip slots, positions and teleport doors, ingestibles, books,
+destruction data, factions, races, magic effects, reference flags and extra data, life state,
+inventories, and BMP/DDS readers. Each behaviour was read from the JIP/JG source first.
+
+Source facts that shaped the ports:
+- **Leveled lists.** `TESLeveledList::GetItemIndexByLevel` / `ByForm` return the first *exact*
+  match, else -1. `SetChanceNone` ignores values over 100. `LeveledListHasFormDeep` recurses
+  into nested lists, tracking which lists it has already visited. In FO4 an index covers the
+  record's own entries followed by entries added with `LeveledItem.AddForm`.
+- **BaseRemoveItem.** Subtracts the count and drops the entry once it falls below 1.
+- **GetSessionTime.** Seconds since the plugin loaded. **GetTimeStamp.** `"HH-MM-SS"`.
+- **JG MD5File / SHA1File.** Paths relative to the game folder; output is uppercase hex.
+  **GetFormOverrideIndex.** `GetFile(-1)` compile index, 255 if none.
+- **Flags.** JIP projectile, explosion and light flag functions take a *bit number*, but
+  `Get/SetReferenceFlag` take a *mask* (true if any bit is set). Big Iron first had
+  ReferenceFlag as a bit number and was fixed to the mask after reading `ln_fn_misc_ref.h`.
+- **RefMapArray.** A named map from a form ID to one value. Erase returns the remaining size;
+  Validate drops keys whose form is gone; GetFirst/GetNext walk the keys. Big Iron stores the
+  maps in a second co-save record ('RMAP'), saved through the aux-variable callbacks
+  (`AuxVars::AddRecordHandler`).
+- **Trait IDs.** JIP's projectile, explosion and ammo trait IDs index New Vegas fields, so Big
+  Iron numbers FO4's fields instead (tables in BigIron.psc).
+- **GetAnglesBetweenPoints** was left out: JIP's SIMD assembly has sign conventions that weren't
+  verified, and a guess would disagree with JIP.
+
+Engine notes (CommonLibF4):
+- `TESForm::As<T>()` casts to components such as `TESLeveledList`, `TESContainer`,
+  `BGSPickupPutdownSounds` and `BGSKeywordForm`.
+- `TESObjectREFR::GetObjectReference()` is the base object; `refScale` is a percentage.
+- Fallout4.esm test forms: `LL_Ammo_10mm` 00067381 (5 Ammo10mm entries at level 1, flags 3),
+  `FootLocker01` 00175500 (respawns), `Ammo10mm` 0001F276.
+- Papyrus is case-insensitive, so a variable named `ammo` collides with the `Ammo` type.
+
 ## 2026-12-01: plugin interface for PMM JIP F4SE
 - New `include/BigIronAPI.h` (`Interface001`, plain C ABI): version + aux-variable get/set/erase.
   `src/API.cpp` broadcasts it on F4SE `kPostLoad` as message type 'BIAP' with a null receiver,

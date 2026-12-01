@@ -12,6 +12,12 @@ namespace BigIron::Papyrus
 	void RegisterUI(VM& a_vm);
 	void RegisterAuxVars(VM& a_vm);
 	void RegisterInfo(VM& a_vm);
+	void RegisterItems(VM& a_vm);
+	void RegisterData(VM& a_vm);
+	void RegisterCombat(VM& a_vm);
+	void RegisterRefMaps(VM& a_vm);
+	void RegisterMisc(VM& a_vm);
+	void RegisterRecords(VM& a_vm);
 
 	bool RegisterAll(VM* a_vm);
 }

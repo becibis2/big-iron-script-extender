@@ -413,6 +413,72 @@ namespace BigIron::Papyrus
 			return WriteLines(*path, lines);
 		}
 
+		// JIP SetINISection: replaces a section's contents with "Key=Value" lines (JIP takes a
+		// string map; Papyrus passes an array). The section is created if missing.
+		bool SetINISection(Static, std::string_view a_section, std::vector<std::string> a_pairs, std::string_view a_file)
+		{
+			const auto path = IniPath(a_file);
+			if (!path || a_section.empty()) {
+				return false;
+			}
+			std::vector<std::string> body;
+			for (const auto& kv : a_pairs) {
+				const auto parsed = ParseKeyLine(kv);
+				if (!parsed || parsed->first.empty()) {
+					return false;
+				}
+				body.push_back(parsed->first + "=" + parsed->second);
+			}
+			std::scoped_lock lock(g_fileLock);
+			auto             lines = ReadLines(*path);
+			if (const auto sec = FindSection(lines, a_section)) {
+				lines.erase(lines.begin() + sec->header + 1, lines.begin() + sec->end);
+				lines.insert(lines.begin() + sec->header + 1, body.begin(), body.end());
+			} else {
+				if (!lines.empty() && !lines.back().empty()) {
+					lines.emplace_back();
+				}
+				lines.push_back(std::format("[{}]", a_section));
+				lines.insert(lines.end(), body.begin(), body.end());
+			}
+			return WriteLines(*path, lines);
+		}
+
+		// JIP Read/WriteArrayToFile handle NVSE arrays as delimited columns. Papyrus arrays hold
+		// one type, so Big Iron stores one string per line. Paths are relative to the game folder.
+		std::vector<std::string> ReadArrayFromFile(Static, std::string_view a_path)
+		{
+			std::vector<std::string> out;
+			const auto               p = Paths::Sandbox(a_path);
+			if (!p) {
+				return out;
+			}
+			std::scoped_lock lock(g_fileLock);
+			for (auto& line : ReadLines(*p)) {
+				out.push_back(std::move(line));
+				if (out.size() >= 128) {
+					break;
+				}
+			}
+			return out;
+		}
+
+		bool WriteArrayToFile(Static, std::string_view a_path, std::vector<std::string> a_lines, bool a_append)
+		{
+			const auto p = Paths::Sandbox(a_path);
+			if (!p) {
+				return false;
+			}
+			std::scoped_lock lock(g_fileLock);
+			std::error_code  ec;
+			std::filesystem::create_directories(p->parent_path(), ec);
+			std::ofstream out(*p, a_append ? std::ios::app : std::ios::trunc);
+			for (const auto& l : a_lines) {
+				out << l << '\n';
+			}
+			return static_cast<bool>(out);
+		}
+
 		// JohnnyGuitar: ".dll" is always appended; by default only DLLs loaded from inside
 		// the game folder count, unless abCheckOutsideGameFolder is true.
 		bool IsDLLLoaded(Static, std::string_view a_dll, bool a_checkOutsideGameFolder)
@@ -471,6 +537,9 @@ namespace BigIron::Papyrus
 		a_vm.BindNativeMethod(SCRIPT_NAME, "GetINISection", GetINISection, true);
 		a_vm.BindNativeMethod(SCRIPT_NAME, "GetINISectionNames", GetINISectionNames, true);
 		a_vm.BindNativeMethod(SCRIPT_NAME, "RemoveINISection", RemoveINISection, true);
+		a_vm.BindNativeMethod(SCRIPT_NAME, "SetINISection", SetINISection, true);
+		a_vm.BindNativeMethod(SCRIPT_NAME, "ReadArrayFromFile", ReadArrayFromFile, true);
+		a_vm.BindNativeMethod(SCRIPT_NAME, "WriteArrayToFile", WriteArrayToFile, true);
 		a_vm.BindNativeMethod(SCRIPT_NAME, "IsDLLLoaded", IsDLLLoaded, true);
 		a_vm.BindNativeMethod(SCRIPT_NAME, "ModLogPrint", ModLogPrint, true);
 	}

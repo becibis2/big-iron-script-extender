@@ -51,6 +51,12 @@ namespace BigIron::Papyrus
 		RegisterWeapons(*a_vm);
 		RegisterUI(*a_vm);
 		RegisterAuxVars(*a_vm);
+		RegisterItems(*a_vm);
+		RegisterData(*a_vm);
+		RegisterCombat(*a_vm);
+		RegisterRefMaps(*a_vm);
+		RegisterMisc(*a_vm);
+		RegisterRecords(*a_vm);
 		REX::INFO("Registered Papyrus functions on script {}", SCRIPT_NAME);
 		return true;
 	}

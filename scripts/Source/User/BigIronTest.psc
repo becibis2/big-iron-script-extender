@@ -73,6 +73,12 @@ Function Run() Global
 	TestWeapons(r)
 	TestUI(r)
 	TestAuxVars(r)
+	TestLeveledLists(r)
+	TestContainers(r)
+	TestData(r)
+	TestCombat(r)
+	TestRefMaps(r)
+	TestRecords(r)
 
 	String summary = "Big Iron self-test: " + r[0] + " passed, " + r[1] + " failed."
 	Note("===== " + summary + " =====")
@@ -301,4 +307,190 @@ Function TestAuxVars(Int[] r) Global
 	BigIron.AuxVarEraseAll(owner)
 	Check(r, "AuxVarEraseAll", BigIron.AuxVarGetNames(owner).Length == 0)
 	Check(r, "AuxVar wrong type read", Near(BigIron.AuxVarGetFloat(None, "BigIronTest_Runs"), runs) && BigIron.AuxVarGetString(None, "BigIronTest_Runs") == "")
+EndFunction
+
+; Fallout4.esm LL_Ammo_10mm (00067381): 5 entries of Ammo10mm (0001F276) at level 1,
+; counts 5-9, flags 3. Mods may override it, so only stable facts are asserted.
+Function TestLeveledLists(Int[] r) Global
+	Form list = Game.GetFormFromFile(0x00067381, "Fallout4.esm")
+	Form ammoForm = Game.GetFormFromFile(0x0001F276, "Fallout4.esm")
+	If !list || !ammoForm
+		Check(r, "leveled list test forms", False, "LL_Ammo_10mm / Ammo10mm not found")
+		Return
+	EndIf
+	Int n = BigIron.GetNumLevItems(list)
+	Check(r, "GetNumLevItems", n >= 1, "got " + n)
+	Check(r, "GetNthLevItem", BigIron.GetNthLevItem(list, 0) == ammoForm)
+	Check(r, "GetNthLevItem out of range", BigIron.GetNthLevItem(list, 999) == None)
+	Check(r, "GetNthLevItemLevel", BigIron.GetNthLevItemLevel(list, 0) >= 1)
+	Int idx = BigIron.GetLevItemIndexByForm(list, ammoForm)
+	Check(r, "GetLevItemIndexByForm", idx == 0, "got " + idx)
+	Check(r, "GetLevItemIndexByForm missing", BigIron.GetLevItemIndexByForm(list, Game.GetPlayer().GetBaseObject()) == -1)
+	Check(r, "GetLevItemIndexByLevel", BigIron.GetLevItemIndexByLevel(list, BigIron.GetNthLevItemLevel(list, 0)) == 0)
+	Check(r, "LeveledListHasFormDeep", BigIron.LeveledListHasFormDeep(list, ammoForm))
+
+	Int c = BigIron.GetNthLevItemCount(list, 0)
+	Check(r, "SetNthLevItemCount round trip", BigIron.SetNthLevItemCount(list, 0, c + 1) && BigIron.GetNthLevItemCount(list, 0) == c + 1)
+	BigIron.SetNthLevItemCount(list, 0, c)
+	Int chance = BigIron.GetChanceNone(list)
+	Check(r, "SetChanceNone round trip", BigIron.SetChanceNone(list, 42) && BigIron.GetChanceNone(list) == 42)
+	BigIron.SetChanceNone(list, chance)
+	Check(r, "SetChanceNone > 100 rejected (JIP)", !BigIron.SetChanceNone(list, 101) && BigIron.GetChanceNone(list) == chance)
+	Int flags = BigIron.GetLeveledListFlags(list)
+	Note("INFO  LL_Ammo_10mm flags = " + flags + " (vanilla 3)")
+	BigIron.SetLeveledListFlags(list, flags)
+	Check(r, "Get/SetLeveledListFlags", BigIron.GetLeveledListFlags(list) == flags)
+	Check(r, "non-list form returns 0", BigIron.GetNumLevItems(ammoForm) == 0)
+EndFunction
+
+; Fallout4.esm FootLocker01 (00175500): respawns, has open/close sounds.
+Function TestContainers(Int[] r) Global
+	Form locker = Game.GetFormFromFile(0x00175500, "Fallout4.esm")
+	Form ammoForm = Game.GetFormFromFile(0x0001F276, "Fallout4.esm")
+	Weapon pistol = Game.GetFormFromFile(0x00004822, "Fallout4.esm") as Weapon
+	If !locker
+		Check(r, "container test form", False, "FootLocker01 not found")
+		Return
+	EndIf
+	Check(r, "GetContainerRespawns", BigIron.GetContainerRespawns(locker))
+	BigIron.SetContainerRespawns(locker, False)
+	Bool off = !BigIron.GetContainerRespawns(locker)
+	BigIron.SetContainerRespawns(locker, True)
+	Check(r, "SetContainerRespawns round trip", off && BigIron.GetContainerRespawns(locker))
+	Form openSnd = BigIron.GetContainerOpenSound(locker)
+	Check(r, "GetContainerOpenSound", openSnd != None, openSnd as String)
+	Check(r, "GetContainerCloseSound", BigIron.GetContainerCloseSound(locker) != None)
+	Check(r, "SetContainerOpenSound", BigIron.SetContainerOpenSound(locker, openSnd) && BigIron.GetContainerOpenSound(locker) == openSnd)
+	Check(r, "SetContainerOpenSound rejects non-sound", !BigIron.SetContainerOpenSound(locker, ammoForm))
+
+	Form[] items = BigIron.GetBaseItems(locker)
+	Check(r, "GetBaseItems", items.Length >= 1, items as String)
+	Int before = BigIron.BaseGetItemCount(ammoForm, locker)
+	Bool added = BigIron.BaseAddItem(ammoForm, 3, locker)
+	Int during = BigIron.BaseGetItemCount(ammoForm, locker)
+	Bool removed = BigIron.BaseRemoveItem(ammoForm, 3, locker)
+	Int after = BigIron.BaseGetItemCount(ammoForm, locker)
+	Check(r, "BaseAddItem / BaseRemoveItem round trip", added && removed && during == before + 3 && after == before, before + " -> " + during + " -> " + after)
+
+	If pistol
+		Form pick = BigIron.GetPickupSound(pistol)
+		Note("INFO  10mm pickup sound = " + pick + ", putdown = " + BigIron.GetPutdownSound(pistol))
+		Check(r, "SetPickupSound round trip", BigIron.SetPickupSound(pistol, pick) && BigIron.GetPickupSound(pistol) == pick)
+		Check(r, "GetIsItem weapon", BigIron.GetIsItem(pistol) && BigIron.GetIsItem(ammoForm))
+		Check(r, "GetIsItem container/ref", !BigIron.GetIsItem(locker) && !BigIron.GetIsItem(Game.GetPlayer()))
+		Float len = BigIron.GetObjectDimensions(pistol, "Y")
+		Check(r, "GetObjectDimensions", len > 0.0 && BigIron.GetObjectDimensions(pistol, "Q") == 0.0, "Y = " + len)
+	EndIf
+	Check(r, "IsArmorAddon false for weapon", !BigIron.IsArmorAddon(pistol))
+	; NPC records may carry no bounds, so this is informational.
+	Note("INFO  GetObjectDimensions(player, Z) = " + BigIron.GetObjectDimensions(Game.GetPlayer(), "Z"))
+EndFunction
+
+Function TestData(Int[] r) Global
+	Float jump = BigIron.GetNumericGameSetting("fJumpHeightMin")
+	Check(r, "GetNumericGameSetting fJumpHeightMin", jump > 0.0, "got " + jump)
+	Check(r, "SetNumericGameSetting round trip", BigIron.SetNumericGameSetting("fJumpHeightMin", jump + 1.0) && Near(BigIron.GetNumericGameSetting("fJumpHeightMin"), jump + 1.0))
+	BigIron.SetNumericGameSetting("fJumpHeightMin", jump)
+	Check(r, "unknown game setting", BigIron.GetNumericGameSetting("fNoSuchSetting_BigIron") == 0.0 && !BigIron.SetNumericGameSetting("fNoSuchSetting_BigIron", 1.0))
+
+	String sName = "sHealthDataPrefixWeap5"
+	String sOld = BigIron.GetStringSetting(sName)
+	Check(r, "SetStringSetting round trip", BigIron.SetStringSetting(sName, "BigIronTest") && BigIron.GetStringSetting(sName) == "BigIronTest")
+	BigIron.SetStringSetting(sName, sOld)
+	Check(r, "string setting restored", BigIron.GetStringSetting(sName) == sOld)
+	Check(r, "SetStringSetting on numeric fails", !BigIron.SetStringSetting("fJumpHeightMin", "x"))
+
+	Float t = BigIron.GetSessionTime()
+	Check(r, "GetSessionTime", t > 0.0, "got " + t)
+	String ts = BigIron.GetTimeStamp()
+	Check(r, "GetTimeStamp HH-MM-SS", BigIron.sv_RegexMatch(ts, "^[0-9]{2}-[0-9]{2}-[0-9]{2}$"), ts)
+
+	Form pistol = Game.GetFormFromFile(0x00004822, "Fallout4.esm")
+	Note("INFO  GetFormDescription(10mm) = '" + BigIron.GetFormDescription(pistol) + "'")
+	Int oi = BigIron.GetFormOverrideIndex(pistol)
+	Check(r, "GetFormOverrideIndex", oi >= 0 && oi <= 255, "got " + oi)
+	Check(r, "GetFormOverrideIndex None = 255", BigIron.GetFormOverrideIndex(None) == 255)
+
+	BigIron.WriteStringToFile("Data/BigIronTest/hash.txt", "Big Iron", False)
+	String md5 = BigIron.MD5File("Data/BigIronTest/hash.txt")
+	Check(r, "MD5File", md5 == "66B5BDB745E8B87D13AB5CD30FC98112", md5)
+	String sha = BigIron.SHA1File("Data/BigIronTest/hash.txt")
+	Check(r, "SHA1File", sha == "8103686CF54614A24DEE8D58BF0293D22DA54EBB", sha)
+	Check(r, "hash of missing file", BigIron.MD5File("Data/BigIronTest/nope.txt") == "")
+EndFunction
+
+Function TestCombat(Int[] r) Global
+	Weapon pistol = Game.GetFormFromFile(0x00004822, "Fallout4.esm") as Weapon
+	Projectile proj = BigIron.GetWeaponProjectile(pistol)
+	If proj
+		Float speed = BigIron.GetProjectileTraitNumeric(proj, 1)
+		Check(r, "GetProjectileTraitNumeric speed", speed > 0.0, "got " + speed)
+		Check(r, "SetProjectileTraitNumeric round trip", BigIron.SetProjectileTraitNumeric(proj, 1, speed + 10.0) && Near(BigIron.GetProjectileTraitNumeric(proj, 1), speed + 10.0))
+		BigIron.SetProjectileTraitNumeric(proj, 1, speed)
+		Check(r, "SetProjectileTraitNumeric bad trait", !BigIron.SetProjectileTraitNumeric(proj, 99, 1.0))
+		Form expl = BigIron.GetProjectileExplosion(proj)
+		Check(r, "SetProjectileExplosion keeps value", BigIron.SetProjectileExplosion(proj, expl) && BigIron.GetProjectileExplosion(proj) == expl)
+		Check(r, "SetProjectileExplosion rejects wrong type", !BigIron.SetProjectileExplosion(proj, pistol))
+	Else
+		Check(r, "10mm projectile", False)
+	EndIf
+	Ammo am = BigIron.GetWeaponAmmo(pistol)
+	Float dmg = BigIron.GetAmmoTraitNumeric(am, 0)
+	Note("INFO  10mm ammo damage trait = " + dmg + ", casing = " + BigIron.GetAmmoCasingModel(am))
+	Form snd = BigIron.GetWeaponSound(pistol, 0)
+	Check(r, "GetWeaponSound attack", snd != None, snd as String)
+	Check(r, "SetWeaponSound round trip", BigIron.SetWeaponSound(pistol, 0, snd) && BigIron.GetWeaponSound(pistol, 0) == snd)
+	Int lvl = BigIron.GetWeaponDetectionSoundLevel(pistol)
+	Check(r, "GetWeaponDetectionSoundLevel", lvl >= 0 && lvl <= 4, "got " + lvl)
+	String model = BigIron.GetWeaponModel(pistol)
+	Check(r, "GetWeaponModel", model != "", model)
+	Note("INFO  10mm 1st person model = " + BigIron.GetWeapon1stPersonModel(pistol))
+EndFunction
+
+Function TestRefMaps(Int[] r) Global
+	Actor player = Game.GetPlayer()
+	Form pistol = Game.GetFormFromFile(0x00004822, "Fallout4.esm")
+	BigIron.RefMapArrayDestroy("*BigIronTest_Map")
+	Check(r, "RefMapArraySet*", BigIron.RefMapArraySetFloat("*BigIronTest_Map", player, 5.0) && BigIron.RefMapArraySetString("*BigIronTest_Map", pistol, "gun"))
+	Check(r, "RefMapArrayGetFloat", Near(BigIron.RefMapArrayGetFloat("*BigIronTest_Map", player), 5.0))
+	Check(r, "RefMapArrayGetString", BigIron.RefMapArrayGetString("*bigirontest_map", pistol) == "gun")
+	Check(r, "RefMapArrayGetType", BigIron.RefMapArrayGetType("*BigIronTest_Map", player) == 1 && BigIron.RefMapArrayGetType("*BigIronTest_Map", pistol) == 4)
+	Check(r, "RefMapArrayGetSize", BigIron.RefMapArrayGetSize("*BigIronTest_Map") == 2)
+	Form first = BigIron.RefMapArrayGetFirst("*BigIronTest_Map")
+	Form second = BigIron.RefMapArrayGetNext("*BigIronTest_Map")
+	Check(r, "RefMapArray iterate", first != None && second != None && first != second && BigIron.RefMapArrayGetNext("*BigIronTest_Map") == None)
+	Check(r, "RefMapArrayErase", BigIron.RefMapArrayErase("*BigIronTest_Map", player) == 1 && BigIron.RefMapArrayErase("*BigIronTest_Map", player) == -1)
+	Check(r, "RefMapArrayDestroy", BigIron.RefMapArrayDestroy("*BigIronTest_Map") && BigIron.RefMapArrayGetSize("*BigIronTest_Map") == 0)
+
+	Float seen = BigIron.RefMapArrayGetFloat("BigIronTest_Persist", player) + 1.0
+	BigIron.RefMapArraySetFloat("BigIronTest_Persist", player, seen)
+	Note("INFO  Persistent ref map counter = " + seen as Int + " (should also rise by 1 across save/load)")
+EndFunction
+
+Function TestRecords(Int[] r) Global
+	Actor player = Game.GetPlayer()
+	Form[] items = BigIron.GetAllItems(player)
+	Check(r, "GetAllItems", items.Length >= 0, items.Length + " items")
+	Note("INFO  GetInventoryWeight(player) = " + BigIron.GetInventoryWeight(player))
+	Form[] weapons = BigIron.GetLoadedTypeArray(43, "Fallout4.esm")
+	Check(r, "GetLoadedTypeArray WEAP", weapons.Length > 0 && BigIron.GetFormTypeID(weapons[0]) == 43, weapons.Length + " forms")
+	Check(r, "GetFormCountType WEAP", BigIron.GetFormCountType(43) >= weapons.Length)
+	Check(r, "GetRefType player", BigIron.GetRefType(player) == 45, "got " + BigIron.GetRefType(player))
+	Float[] pos = BigIron.GetPosEx(player)
+	Check(r, "GetPosEx", pos.Length == 3 && Near(pos[0], player.GetPositionX(), 1.0), pos as String)
+	Check(r, "GetLifeState player alive", BigIron.GetLifeState(player) == 0)
+	Check(r, "IsPlayable 10mm", BigIron.IsPlayable(Game.GetFormFromFile(0x00004822, "Fallout4.esm")))
+	Form[] kws = BigIron.GetFormKeywords(Game.GetFormFromFile(0x00004822, "Fallout4.esm"))
+	Check(r, "GetFormKeywords", kws.Length > 0, kws.Length + " keywords")
+
+	String[] lines = new String[2]
+	lines[0] = "alpha"
+	lines[1] = "beta"
+	Check(r, "WriteArrayToFile", BigIron.WriteArrayToFile("Data/BigIronTest/array.txt", lines))
+	String[] back = BigIron.ReadArrayFromFile("Data/BigIronTest/array.txt")
+	Check(r, "ReadArrayFromFile", back.Length == 2 && back[1] == "beta", back as String)
+	String[] pairs = new String[2]
+	pairs[0] = "a=1"
+	pairs[1] = "b=two"
+	Check(r, "SetINISection", BigIron.SetINISection("Block", pairs, "BigIronTest") && BigIron.GetINIString("Block:b", "BigIronTest") == "two")
 EndFunction

@@ -20,6 +20,22 @@ namespace BigIron::AuxVars
 
 	void InstallSerialization();
 
+	// Other stores (RefMaps) save their own co-save records through the same callbacks.
+	struct RecordHandler
+	{
+		std::uint32_t type;
+		void (*save)(const F4SE::SerializationInterface*);
+		void (*load)(const F4SE::SerializationInterface*, std::uint32_t a_version);
+		void (*revert)();
+	};
+	void AddRecordHandler(const RecordHandler& a_handler);
+
+	// Shared value encoding: u8 type (0 float, 1 form ID, 2 string) then the payload.
+	bool WriteValue(const F4SE::SerializationInterface* a_intfc, const Value& a_value);
+	bool ReadValue(const F4SE::SerializationInterface* a_intfc, Value& a_out);  // resolves form IDs
+	bool WriteName(const F4SE::SerializationInterface* a_intfc, const std::string& a_str);
+	bool ReadName(const F4SE::SerializationInterface* a_intfc, std::string& a_out);
+
 	[[nodiscard]] Type                     GetType(RE::TESFormID a_owner, std::string_view a_name, std::int32_t a_index);
 	[[nodiscard]] std::int32_t             GetSize(RE::TESFormID a_owner, std::string_view a_name);
 	[[nodiscard]] std::optional<Value>     Get(RE::TESFormID a_owner, std::string_view a_name, std::int32_t a_index);

@@ -6,13 +6,31 @@ edit the tables in that script, not this file.
 
 | Status | Count | Meaning |
 |---|---|---|
-| Ported | 58 | Implemented in BigIron.psc (Big Iron name in the last column) |
+| Ported | 186 | Implemented in BigIron.psc (Big Iron name in the last column) |
 | Vanilla/F4SE | 71 | FO4 or F4SE already does this; the column names the equivalent |
-| FNV-only | 264 | The system doesn't exist in FO4 (karma, casino, challenges, NV UI tiles...) |
-| Planned | 724 | Has an FO4 counterpart; to be reimplemented, grouped by area below |
+| FNV-only | 262 | The system doesn't exist in FO4 (karma, casino, challenges, NV UI tiles...) |
+| Planned | 598 | Has an FO4 counterpart; to be reimplemented, grouped by area below |
 | PMM JIP | 359 | JIP function in an area owned by PMM JIP F4SE (companion plugin); not ported here |
 
-## Ported (58)
+## Ported (186)
+
+### Actors & AI
+
+| Source | NVSE function | Big Iron / equivalent |
+|---|---|---|
+| JG | GetBaseEffectArchetype | GetBaseEffectArchetype |
+| JG | GetBaseEffectAV | GetBaseEffectAV |
+| JG | GetFactionFlags | GetFactionFlags |
+| JG | GetLifeState | GetLifeState |
+| JG | GetRaceFlag | GetRaceFlag |
+| JG | SetFactionFlags | SetFactionFlags |
+| JG | SetRaceFlag | SetRaceFlag |
+
+### Cells, world & weather
+
+| Source | NVSE function | Big Iron / equivalent |
+|---|---|---|
+| JG | GetTextureMipMapCount | GetTextureMipMapCount |
 
 ### Forms & data
 
@@ -29,30 +47,88 @@ edit the tables in that script, not this file.
 | JIP | AuxiliaryVariableSetString | AuxVarSetString |
 | JG | EditorIDToFormID | EditorIDToForm |
 | JIP | FileExists | FileExists |
+| JIP | GetDestructionDataHealth | GetDestructionDataHealth |
+| JIP | GetDestructionDataNumStages | GetDestructionDataNumStages |
+| JIP | GetDestructionDataTargetable | GetDestructionDataTargetable |
 | JIP | GetFilesInFolder | GetFilesInFolder |
+| JIP | GetFormCountType | GetFormCountType |
+| JIP | GetFormDescription | GetFormDescription |
 | JIP | GetFormFlag | GetFormFlag |
 | JIP | GetFormMods | GetFormMods |
+| JG | GetFormOverrideIndex | GetFormOverrideIndex |
 | JIP | GetGameDifficulty | GetGameDifficulty |
 | JIP | GetINIFloat | GetINIFloat |
 | JIP | GetINISection | GetINISection (Key=Value strings) |
 | JIP | GetINISectionNames | GetINISectionNames |
 | JIP | GetINIString | GetINIString |
+| JIP | GetLoadedTypeArray | GetLoadedTypeArray |
+| JIP | GetSessionTime | GetSessionTime |
 | JIP | GetStringHash | GetStringHash |
+| JIP | GetStringSetting | GetStringSetting |
+| JIP | GetTimeStamp | GetTimeStamp |
 | JIP | IsFormOverridden | IsFormOverridden |
+| JG | MD5File | MD5File |
 | JIP | ModLogPrint | ModLogPrint |
+| JIP | ReadArrayFromFile | ReadArrayFromFile |
 | JIP | ReadStringFromFile | ReadStringFromFile |
 | JIP | RemoveINISection | RemoveINISection |
+| JIP | SetDestructionDataHealth | SetDestructionDataHealth |
+| JIP | SetDestructionDataTargetable | SetDestructionDataTargetable |
 | JIP | SetFormFlag | SetFormFlag |
 | JIP | SetINIFloat | SetINIFloat |
+| JIP | SetINISection | SetINISection |
 | JIP | SetINIString | SetINIString |
+| JIP | SetStringSetting | SetStringSetting |
+| JG | SHA1File | SHA1File |
 | JIP | sv_RegexSearch | sv_RegexSearch |
+| JIP | WriteArrayToFile | WriteArrayToFile |
 | JIP | WriteStringToFile | WriteStringToFile |
 
 ### Items & inventory
 
 | Source | NVSE function | Big Iron / equivalent |
 |---|---|---|
+| JIP | AssignKeyword | AssignKeyword |
+| JIP | BaseAddItem | BaseAddItem |
+| JIP | BaseGetItemCount | BaseGetItemCount |
+| JIP | BaseRemoveItem | BaseRemoveItem |
+| JIP | GetAddictionChance | GetAddictionChance |
+| JIP | GetAllItems | GetAllItems |
+| JIP | GetBaseItems | GetBaseItems |
+| JG | GetBookFlags | GetBookFlags |
+| JIP | GetChanceNone | GetChanceNone |
+| JIP | GetChanceNoneGlobal | GetChanceNoneGlobal |
+| JIP | GetContainerCloseSound | GetContainerCloseSound |
+| JIP | GetContainerOpenSound | GetContainerOpenSound |
+| JIP | GetContainerRespawns | GetContainerRespawns |
+| JIP | GetIngestibleFlag | GetIngestibleFlag |
+| JIP | GetInventoryWeight | GetInventoryWeight |
+| JIP | GetIsItem | GetIsItem |
+| JIP | GetLeveledListFlags | GetLeveledListFlags |
+| JIP | GetLevItemIndexByForm | GetLevItemIndexByForm |
+| JIP | GetLevItemIndexByLevel | GetLevItemIndexByLevel |
+| JIP | GetNthLevItem | GetNthLevItem |
+| JIP | GetNthLevItemCount | GetNthLevItemCount |
+| JIP | GetNthLevItemLevel | GetNthLevItemLevel |
+| JIP | GetNumLevItems | GetNumLevItems |
+| JIP | GetPickupSound | GetPickupSound |
+| JIP | GetPutdownSound | GetPutdownSound |
+| JIP | IsArmorAddon | IsArmorAddon |
+| JIP | LeveledListHasFormDeep | LeveledListHasFormDeep |
 | JIP | RemoveINIKey | RemoveINIKey |
+| JIP | SetAddictionChance | SetAddictionChance |
+| JG | SetBookFlags | SetBookFlags |
+| JIP | SetChanceNone | SetChanceNone |
+| JIP | SetContainerCloseSound | SetContainerCloseSound |
+| JIP | SetContainerOpenSound | SetContainerOpenSound |
+| JIP | SetContainerRespawns | SetContainerRespawns |
+| JG | SetEquipType | SetEquipSlot (equip slot form) |
+| JIP | SetIngestibleFlag | SetIngestibleFlag |
+| JIP | SetLeveledListFlags | SetLeveledListFlags |
+| JIP | SetNthLevItemCount | SetNthLevItemCount |
+| JIP | SetNthLevItemLevel | SetNthLevItemLevel |
+| JIP | SetPickupSound | SetPickupSound |
+| JIP | SetPutdownSound | SetPutdownSound |
 
 ### Misc
 
@@ -67,15 +143,27 @@ edit the tables in that script, not this file.
 | JIP | GetFoldersInFolder | GetFoldersInFolder |
 | JIP | GetMaxOf | GetMaxOf |
 | JIP | GetMinOf | GetMinOf |
+| JIP | GetObjectDimensions | GetObjectDimensions |
+| JG | GetPixelFromBMP | GetPixelFromBMP |
+| JIP | GetTeleportDoor | GetTeleportDoor |
 | JG | GetVector3DDistance | GetVector3DDistance |
 | JG | HSVtoRGB | HSVtoRGB |
 | JG | IsDLLLoaded | IsDLLLoaded |
 | JG | Lerp | Lerp |
+| JIP | LNIsPlayable | IsPlayable |
 | JG | Remap | Remap |
 | JG | RGBtoHSV | RGBtoHSV |
 | JG | Sign | Sign |
 | JIP | sv_RegexMatch | sv_RegexMatch |
 | JIP | sv_RegexReplace | sv_RegexReplace |
+
+### Models, nodes & textures
+
+| Source | NVSE function | Big Iron / equivalent |
+|---|---|---|
+| JG | GetTextureFormat | GetTextureFormat |
+| JG | GetTextureHeight | GetTextureHeight |
+| JG | GetTextureWidth | GetTextureWidth |
 
 ### References & physics
 
@@ -83,7 +171,28 @@ edit the tables in that script, not this file.
 |---|---|---|
 | JIP | AuxiliaryVariableGetRef | AuxVarGetForm |
 | JIP | AuxiliaryVariableSetRef | AuxVarSetForm |
+| JIP | GetAngleEx | GetAngleEx |
 | JG | GetLinearVelocity | GetLinearVelocity |
+| JIP | GetPosEx | GetPosEx |
+| JIP | GetReferenceFlag | GetReferenceFlag |
+| JIP | GetRefType | GetRefType |
+| JIP | RefHasExtraData | RefHasExtraData |
+| JIP | RefMapArrayDestroy | RefMapArrayDestroy |
+| JIP | RefMapArrayErase | RefMapArrayErase |
+| JIP | RefMapArrayGetAll | RefMapArrayGetAll |
+| JIP | RefMapArrayGetFirst | RefMapArrayGetFirst |
+| JIP | RefMapArrayGetFloat | RefMapArrayGetFloat |
+| JIP | RefMapArrayGetKeys | RefMapArrayGetKeys |
+| JIP | RefMapArrayGetNext | RefMapArrayGetNext |
+| JIP | RefMapArrayGetRef | RefMapArrayGetRef |
+| JIP | RefMapArrayGetSize | RefMapArrayGetSize |
+| JIP | RefMapArrayGetString | RefMapArrayGetString |
+| JIP | RefMapArrayGetType | RefMapArrayGetType |
+| JIP | RefMapArraySetFloat | RefMapArraySetFloat |
+| JIP | RefMapArraySetRef | RefMapArraySetRef |
+| JIP | RefMapArraySetString | RefMapArraySetString |
+| JIP | RefMapArrayValidate | RefMapArrayValidate |
+| JIP | SetReferenceFlag | SetReferenceFlag |
 
 ### UI & input
 
@@ -96,13 +205,47 @@ edit the tables in that script, not this file.
 | Source | NVSE function | Big Iron / equivalent |
 |---|---|---|
 | JIP | GetAmmoProjectile | GetWeaponProjectile |
+| JIP | GetAmmoTraitNumeric | GetAmmoTraitNumeric |
 | JIP | GetCurrentAmmoRounds | GetCurrentAmmoRounds |
+| JIP | GetExplosionFlag | GetExplosionFlag |
+| JIP | GetExplosionTraitForm | GetExplosionTraitForm |
+| JIP | GetExplosionTraitNumeric | GetExplosionTraitNumeric |
+| JIP | GetProjectileExplosion | GetProjectileExplosion |
+| JIP | GetProjectileFlag | GetProjectileFlag |
+| JIP | GetProjectileLight | GetProjectileLight |
+| JIP | GetProjectileMuzzleFlash | GetProjectileMuzzleFlash |
+| JIP | GetProjectileTraitNumeric | GetProjectileTraitNumeric |
+| JG | GetWeapon1stPersonModel | GetWeapon1stPersonModel |
 | JIP | GetWeaponCritFlags | GetWeaponFlags |
+| JIP | GetWeaponDetectionSoundLevel | GetWeaponDetectionSoundLevel |
+| JIP | GetWeaponModel | GetWeaponModel |
+| JIP | GetWeaponOnHitSetting | GetWeaponOnHitSetting |
 | JIP | GetWeaponSemiAutoFireDelay | GetWeaponTraitNumeric (6) |
+| JIP | GetWeaponSound | GetWeaponSound |
+| JG | GetWeaponWorldModelPath | GetWeaponModel |
+| JIP | SetAmmoCasing | SetAmmoCasingModel (model path) |
+| JIP | SetAmmoProjectile | SetAmmoProjectile |
+| JIP | SetAmmoTraitNumeric | SetAmmoTraitNumeric |
+| JIP | SetExplosionFlag | SetExplosionFlag |
+| JG | SetExplosionSound | SetExplosionSound |
+| JIP | SetExplosionTraitForm | SetExplosionTraitForm |
+| JIP | SetExplosionTraitNumeric | SetExplosionTraitNumeric |
+| JIP | SetProjectileExplosion | SetProjectileExplosion |
+| JIP | SetProjectileFlag | SetProjectileFlag |
+| JIP | SetProjectileLight | SetProjectileLight |
+| JIP | SetProjectileMuzzleFlash | SetProjectileMuzzleFlash |
+| JG | SetProjectileSound | SetProjectileSound |
+| JIP | SetProjectileTraitNumeric | SetProjectileTraitNumeric |
+| JG | SetWeapon1stPersonModel | SetWeapon1stPersonModel |
 | JIP | SetWeaponCritFlags | SetWeaponFlags |
+| JIP | SetWeaponDetectionSoundLevel | SetWeaponDetectionSoundLevel |
+| JIP | SetWeaponModel | SetWeaponModel |
+| JIP | SetWeaponOnHitSetting | SetWeaponOnHitSetting |
 | JIP | SetWeaponSemiAutoFireDelay | SetWeaponTraitNumeric (6) |
+| JIP | SetWeaponSound | SetWeaponSound |
+| JG | SetWeaponWorldModelPath | SetWeaponModel |
 
-## Planned (724)
+## Planned (598)
 
 ### Actors & AI
 
@@ -116,21 +259,16 @@ edit the tables in that script, not this file.
 | JG | GetActorValueAlt |  |
 | JG | GetActorValueModifierAlt |  |
 | JG | GetAvailablePerks |  |
-| JG | GetBaseEffectArchetype |  |
-| JG | GetBaseEffectAV |  |
 | JG | GetEffectShaderTexturePath |  |
 | JG | GetEffectShaderTraitNumeric |  |
-| JG | GetFactionFlags |  |
 | JG | GetFactionMembers |  |
 | JG | GetIdleMarkerAnimations |  |
 | JG | GetIdleMarkerTraitNumeric |  |
 | JG | GetIMODAnimatable |  |
 | JG | GetItemEffectString |  |
-| JG | GetLifeState |  |
 | JG | GetParentTopic |  |
 | JG | GetPlayingEffectShaders |  |
 | JG | GetRaceBodyModelPath |  |
-| JG | GetRaceFlag |  |
 | JG | GetRaceHeadModelPath |  |
 | JG | GetSaidOnce |  |
 | JG | GetSequenceAnimGroup |  |
@@ -153,12 +291,10 @@ edit the tables in that script, not this file.
 | JG | SetActorValueAlt |  |
 | JG | SetEffectShaderTexturePath |  |
 | JG | SetEffectShaderTraitNumeric |  |
-| JG | SetFactionFlags |  |
 | JG | SetIdleMarkerAnimation |  |
 | JG | SetIdleMarkerAnimations |  |
 | JG | SetIdleMarkerTraitNumeric |  |
 | JG | SetIMODAnimatable |  |
-| JG | SetRaceFlag |  |
 | JG | SetSaidOnce |  |
 | JG | ToggleCombatMusic |  |
 | JG | UnforceAV |  |
@@ -192,7 +328,6 @@ edit the tables in that script, not this file.
 | JG | GetRegionWeatherOverride |  |
 | JG | GetRegionWeatherPriority |  |
 | JG | GetRegionWeathers |  |
-| JG | GetTextureMipMapCount |  |
 | JG | GetWorldspaceEncounterZone |  |
 | JG | GetWorldSpaceMapTexture |  |
 | JG | IsCellExpired |  |
@@ -251,15 +386,9 @@ edit the tables in that script, not this file.
 | JIP | GetClassFlag |  |
 | JIP | GetClassTraitNumeric |  |
 | JIP | GetDebugModeState |  |
-| JIP | GetDestructionDataHealth |  |
-| JIP | GetDestructionDataNumStages |  |
-| JIP | GetDestructionDataTargetable |  |
 | JIP | GetDetonationTimer |  |
 | JIP | GetFallTimeElapsed |  |
 | JIP | GetFallTimeRemaining |  |
-| JIP | GetFormCountType |  |
-| JIP | GetFormDescription |  |
-| JG | GetFormOverrideIndex |  |
 | JIP | GetGameSettings |  |
 | JIP | GetGlobalTimeMultiplier |  |
 | JIP | GetGlobalVariable |  |
@@ -268,7 +397,6 @@ edit the tables in that script, not this file.
 | JIP | GetImpactDataSet |  |
 | JIP | GetImpactDataSetForm |  |
 | JIP | GetImpactDataTrait |  |
-| JIP | GetLoadedTypeArray |  |
 | JIP | GetNthDestructionStageDebris |  |
 | JIP | GetNthDestructionStageReplacement |  |
 | JIP | GetNthDestructionStageTrait |  |
@@ -276,16 +404,11 @@ edit the tables in that script, not this file.
 | JIP | GetScriptDisabled |  |
 | JIP | GetScriptEventDisabled |  |
 | JIP | GetServiceFlag |  |
-| JIP | GetSessionTime |  |
-| JIP | GetStringSetting |  |
-| JIP | GetTimeStamp |  |
 | JG | GetYieldTimer |  |
 | JIP | HasScriptBlock |  |
 | JIP | HasVariableAdded |  |
 | JIP | IsScriptWaiting |  |
-| JG | MD5File |  |
 | JIP | PickFromList |  |
-| JIP | ReadArrayFromFile |  |
 | JIP | RegisterSRScript |  |
 | JIP | RemoveAllAddedVariables |  |
 | JIP | RemoveDestructionStage |  |
@@ -297,8 +420,6 @@ edit the tables in that script, not this file.
 | JIP | SetBaseForm |  |
 | JIP | SetClassFlag |  |
 | JIP | SetClassTraitNumeric |  |
-| JIP | SetDestructionDataHealth |  |
-| JIP | SetDestructionDataTargetable |  |
 | JIP | SetDetonationTimer |  |
 | JIP | SetFormDescription |  |
 | JIP | SetGameDifficulty |  |
@@ -307,7 +428,6 @@ edit the tables in that script, not this file.
 | JIP | SetImpactDataSetForm |  |
 | JIP | SetImpactDataTraitForm |  |
 | JIP | SetImpactDataTraitNumeric |  |
-| JIP | SetINISection |  |
 | JIP | SetNthDestructionStageDebris |  |
 | JIP | SetNthDestructionStageReplacement |  |
 | JIP | SetNthDestructionStageTrait |  |
@@ -315,12 +435,9 @@ edit the tables in that script, not this file.
 | JIP | SetScriptDisabled |  |
 | JIP | SetScriptEventDisabled |  |
 | JIP | SetServiceFlag |  |
-| JIP | SetStringSetting |  |
 | JG | SetYieldTimer |  |
-| JG | SHA1File |  |
 | JIP | SortFormsByType |  |
 | JIP | StopScriptWaiting |  |
-| JIP | WriteArrayToFile |  |
 
 ### Items & inventory
 
@@ -328,11 +445,7 @@ edit the tables in that script, not this file.
 |---|---|---|
 | JIP | AddItemAlt |  |
 | JG | AddTerminalMenuItem |  |
-| JIP | AssignKeyword |  |
-| JIP | BaseAddItem |  |
 | JIP | BaseAddItemHealth |  |
-| JIP | BaseGetItemCount |  |
-| JIP | BaseRemoveItem |  |
 | JG | DisableMenuArrowKeys |  |
 | JIP | DropAlt |  |
 | JIP | DropMeAlt |  |
@@ -340,36 +453,16 @@ edit the tables in that script, not this file.
 | JG | EnableMenuArrowKeys |  |
 | JIP | EquipItemAlt |  |
 | JIP | EquipItemData |  |
-| JIP | GetAllItems |  |
 | JIP | GetArmorAudioTemplate |  |
 | JIP | GetBarterGoldAlt |  |
 | JIP | GetBarterItems |  |
 | JIP | GetBarterPriceMult |  |
-| JIP | GetBaseItems |  |
-| JG | GetBookFlags |  |
-| JIP | GetChanceNone |  |
-| JIP | GetChanceNoneGlobal |  |
-| JIP | GetContainerCloseSound |  |
-| JIP | GetContainerOpenSound |  |
-| JIP | GetContainerRespawns |  |
 | JG | GetContainerSound |  |
 | JIP | GetEquippedData |  |
 | JIP | GetEquippedEx |  |
-| JIP | GetIngestibleFlag |  |
-| JIP | GetInventoryWeight |  |
-| JIP | GetIsItem |  |
 | JIP | GetKeywordForms |  |
-| JIP | GetLeveledListFlags |  |
-| JIP | GetLevItemIndexByForm |  |
-| JIP | GetLevItemIndexByLevel |  |
 | JIP | GetMerchantContainer |  |
-| JIP | GetNthLevItem |  |
-| JIP | GetNthLevItemCount |  |
-| JIP | GetNthLevItemLevel |  |
-| JIP | GetNumLevItems |  |
 | JIP | GetPCCanUsePowerArmor |  |
-| JIP | GetPickupSound |  |
-| JIP | GetPutdownSound |  |
 | JIP | GetRadiationLevelAlt |  |
 | JIP | GetShowQuestItems |  |
 | JG | GetTerminalMenuItemCount |  |
@@ -378,12 +471,10 @@ edit the tables in that script, not this file.
 | JG | GetTerminalMenuItemText |  |
 | JIP | HasKeywordCond |  |
 | JG | HideItemBarterEx |  |
-| JIP | IsArmorAddon |  |
 | JG | IsItemBarterHiddenEx |  |
 | JIP | IsItemUnique |  |
 | JIP | LeveledListAddForm |  |
 | JIP | LeveledListClear |  |
-| JIP | LeveledListHasFormDeep |  |
 | JIP | LeveledListRemoveForm |  |
 | JIP | LeveledListReplaceForm |  |
 | JIP | LockEquipment |  |
@@ -394,21 +485,9 @@ edit the tables in that script, not this file.
 | JIP | SetArmorAudioTemplate |  |
 | JIP | SetArmorConditionPenalty |  |
 | JIP | SetBarterPriceMult |  |
-| JG | SetBookFlags |  |
-| JIP | SetChanceNone |  |
-| JIP | SetContainerCloseSound |  |
-| JIP | SetContainerOpenSound |  |
-| JIP | SetContainerRespawns |  |
 | JG | SetContainerSound |  |
 | JIP | SetEquippedData |  |
-| JG | SetEquipType |  |
-| JIP | SetIngestibleFlag |  |
-| JIP | SetLeveledListFlags |  |
 | JIP | SetNthLevItem |  |
-| JIP | SetNthLevItemCount |  |
-| JIP | SetNthLevItemLevel |  |
-| JIP | SetPickupSound |  |
-| JIP | SetPutdownSound |  |
 | JG | SetTerminalMenuItemFlags |  |
 | JG | SetTerminalMenuItemSubmenu |  |
 | JG | SetTerminalMenuItemText |  |
@@ -461,20 +540,17 @@ edit the tables in that script, not this file.
 | JG | GetNearestCompassHostile |  |
 | JG | GetNearestCompassHostileDirection |  |
 | JIP | GetNoUnequip |  |
-| JIP | GetObjectDimensions |  |
 | JIP | GetObjectUnderFeet |  |
 | JIP | GetPCFastTravelled |  |
 | JIP | GetPCLastExteriorDoor |  |
 | JIP | GetPCUsingScope |  |
 | JG | GetPipBoyMode |  |
-| JG | GetPixelFromBMP |  |
 | JIP | GetPluginHeaderVersion |  |
 | JIP | GetRadius |  |
 | JG | GetRGBColor |  |
 | JG | GetRunSpeed |  |
 | JIP | GetSelfModIndex |  |
 | JIP | GetTargetUnreachable |  |
-| JIP | GetTeleportDoor |  |
 | JIP | GetValueAlt |  |
 | JIP | GetVATSTargets |  |
 | JG | InitExtraMiscStat |  |
@@ -490,7 +566,6 @@ edit the tables in that script, not this file.
 | JIP | IsMobile |  |
 | JIP | IsParentActivateOnly |  |
 | JIP | LNGetAggroRadius |  |
-| JIP | LNIsPlayable |  |
 | JIP | LNSetAggroRadius |  |
 | JIP | LNSetIsPlayable |  |
 | JIP | MarkActivatorAshPile |  |
@@ -550,9 +625,6 @@ edit the tables in that script, not this file.
 | JG | GetPrimitiveType |  |
 | JG | GetStencilPropertyValue |  |
 | JG | GetSwitchNodeIndex |  |
-| JG | GetTextureFormat |  |
-| JG | GetTextureHeight |  |
-| JG | GetTextureWidth |  |
 | JG | GetViewmodelClipDistance |  |
 | JG | RemovePrimitive |  |
 | JG | SetAlphaPropertyValue |  |
@@ -598,7 +670,6 @@ edit the tables in that script, not this file.
 | JIP | DisableNavMeshAlt |  |
 | JIP | EnableNavMeshAlt |  |
 | JIP | GetAllItemRefs |  |
-| JIP | GetAngleEx |  |
 | JIP | GetAnglesBetweenPoints |  |
 | JIP | GetAngularVelocity |  |
 | JIP | GetAngularVelocityAlt |  |
@@ -635,15 +706,12 @@ edit the tables in that script, not this file.
 | JIP | GetPCMovedCell |  |
 | JG | GetPointInNavMesh |  |
 | JIP | GetPointRayCastPos |  |
-| JIP | GetPosEx |  |
 | JIP | GetRayCastMaterial |  |
 | JIP | GetRayCastPos |  |
 | JIP | GetRayCastRef |  |
 | JG | GetRefActivationPromptOverride |  |
 | JG | GetRefEncounterZone |  |
-| JIP | GetReferenceFlag |  |
 | JIP | GetRefExtraData |  |
-| JIP | GetRefType |  |
 | JIP | GetReticleNode |  |
 | JIP | GetReticlePos |  |
 | JIP | GetReticlePosAlt |  |
@@ -669,25 +737,9 @@ edit the tables in that script, not this file.
 | JIP | MoveToReticle |  |
 | JIP | PushObject |  |
 | JG | PushUIQuestToTop |  |
-| JIP | RefHasExtraData |  |
 | JIP | RefHasMapMarker |  |
-| JIP | RefMapArrayDestroy |  |
-| JIP | RefMapArrayErase |  |
-| JIP | RefMapArrayGetAll |  |
-| JIP | RefMapArrayGetFirst |  |
-| JIP | RefMapArrayGetFloat |  |
-| JIP | RefMapArrayGetKeys |  |
-| JIP | RefMapArrayGetNext |  |
-| JIP | RefMapArrayGetRef |  |
-| JIP | RefMapArrayGetSize |  |
-| JIP | RefMapArrayGetString |  |
-| JIP | RefMapArrayGetType |  |
 | JIP | RefMapArrayGetValue |  |
-| JIP | RefMapArraySetFloat |  |
-| JIP | RefMapArraySetRef |  |
-| JIP | RefMapArraySetString |  |
 | JIP | RefMapArraySetValue |  |
-| JIP | RefMapArrayValidate |  |
 | JIP | RefreshCurrentClimate |  |
 | JIP | RefreshItemsList |  |
 | JG | RefreshTerminalMenu |  |
@@ -713,7 +765,6 @@ edit the tables in that script, not this file.
 | JIP | SetPosEx |  |
 | JG | SetRefActivationPromptOverride |  |
 | JG | SetRefEncounterZone |  |
-| JIP | SetReferenceFlag |  |
 | JIP | SetRefExtraData |  |
 | JIP | SetRefName |  |
 | JIP | SetRefrModelPath |  |
@@ -801,23 +852,15 @@ edit the tables in that script, not this file.
 | JG | EjectCasing |  |
 | JIP | FireWeaponEx |  |
 | JIP | GetAmmoEffectTraitNumeric |  |
-| JIP | GetAmmoTraitNumeric |  |
 | JIP | GetCalculatedWeaponDamage |  |
 | JG | GetCalculatedWeaponDPS |  |
 | JIP | GetCurrentAmmo |  |
-| JIP | GetExplosionFlag |  |
-| JIP | GetExplosionTraitForm |  |
-| JIP | GetExplosionTraitNumeric |  |
 | JIP | GetHitBaseWeaponDamage |  |
 | JIP | GetHitProjectile |  |
 | JIP | GetHitWeapon |  |
 | JIP | GetNthAmmoEffect |  |
 | JIP | GetNthDestructionStageExplosion |  |
 | JIP | GetNumAmmoEffects |  |
-| JIP | GetProjectileExplosion |  |
-| JIP | GetProjectileFlag |  |
-| JIP | GetProjectileLight |  |
-| JIP | GetProjectileMuzzleFlash |  |
 | JIP | GetProjectileRefDamage |  |
 | JIP | GetProjectileRefDistanceTraveled |  |
 | JIP | GetProjectileRefImpactMaterial |  |
@@ -826,67 +869,41 @@ edit the tables in that script, not this file.
 | JIP | GetProjectileRefSource |  |
 | JIP | GetProjectileRefSpeedMult |  |
 | JIP | GetProjectileRefWeapon |  |
-| JIP | GetProjectileTraitNumeric |  |
 | JIP | GetTeammateUsingAmmo |  |
-| JG | GetWeapon1stPersonModel |  |
 | JG | GetWeaponAltTextures |  |
-| JIP | GetWeaponDetectionSoundLevel |  |
 | JIP | GetWeaponImpulseDistance |  |
 | JIP | GetWeaponKillImpulse |  |
-| JIP | GetWeaponModel |  |
 | JIP | GetWeaponModReloadAnim |  |
-| JIP | GetWeaponOnHitSetting |  |
 | JIP | GetWeaponRefModFlags |  |
 | JG | GetWeaponsForMod |  |
 | JIP | GetWeaponShellCasingModel |  |
-| JIP | GetWeaponSound |  |
 | JIP | GetWeaponVATSEffect |  |
 | JG | GetWeaponVATSTraitNumeric |  |
-| JG | GetWeaponWorldModelPath |  |
 | JIP | IsEquippedWeaponScoped |  |
 | JIP | IsEquippedWeaponSilenced |  |
 | JIP | ReloadCharController |  |
 | JIP | ReloadCloudTextures |  |
 | JIP | ReloadEquippedModels |  |
 | JIP | RemoveAmmoEffect |  |
-| JIP | SetAmmoCasing |  |
 | JIP | SetAmmoEffectTraitNumeric |  |
-| JIP | SetAmmoProjectile |  |
-| JIP | SetAmmoTraitNumeric |  |
 | JIP | SetCurrentAmmoRounds |  |
 | JIP | SetEmbeddedWeaponAV |  |
 | JIP | SetEmbeddedWeaponNode |  |
-| JIP | SetExplosionFlag |  |
-| JG | SetExplosionSound |  |
-| JIP | SetExplosionTraitForm |  |
-| JIP | SetExplosionTraitNumeric |  |
 | JIP | SetNthDestructionStageExplosion |  |
-| JIP | SetProjectileExplosion |  |
-| JIP | SetProjectileFlag |  |
-| JIP | SetProjectileLight |  |
-| JIP | SetProjectileMuzzleFlash |  |
 | JIP | SetProjectileRefDamage |  |
 | JIP | SetProjectileRefSource |  |
 | JIP | SetProjectileRefSpeedMult |  |
 | JIP | SetProjectileRefWeapon |  |
-| JG | SetProjectileSound |  |
-| JIP | SetProjectileTraitNumeric |  |
 | JIP | SetTeammateUsingAmmo |  |
-| JG | SetWeapon1stPersonModel |  |
 | JG | SetWeaponAltTexture |  |
-| JIP | SetWeaponDetectionSoundLevel |  |
 | JIP | SetWeaponImpulseDistance |  |
 | JIP | SetWeaponKillImpulse |  |
-| JIP | SetWeaponModel |  |
 | JIP | SetWeaponModReloadAnim |  |
-| JIP | SetWeaponOnHitSetting |  |
 | JIP | SetWeaponOut |  |
 | JIP | SetWeaponRefModFlags |  |
 | JIP | SetWeaponShellCasingModel |  |
-| JIP | SetWeaponSound |  |
 | JIP | SetWeaponVATSEffect |  |
 | JG | SetWeaponVATSTraitNumeric |  |
-| JG | SetWeaponWorldModelPath |  |
 
 ## PMM JIP (359)
 
@@ -1407,7 +1424,7 @@ edit the tables in that script, not this file.
 |---|---|---|
 | JIP | HolsterWeapon | Actor.SetWeaponDrawn? / StartSneaking |
 
-## FNV-only (264)
+## FNV-only (262)
 
 ### Actors & AI
 
@@ -1484,7 +1501,6 @@ edit the tables in that script, not this file.
 | Source | NVSE function | Big Iron / equivalent |
 |---|---|---|
 | JIP | CCCSetEquipped |  |
-| JIP | GetAddictionChance |  |
 | JIP | GetArmorClass |  |
 | JIP | GetArmorRCT |  |
 | JG | GetBookSkill |  |
@@ -1493,7 +1509,6 @@ edit the tables in that script, not this file.
 | JG | GetTerminalMenuItemNote |  |
 | JIP | InitItemFilter |  |
 | JG | IsLevelUpMenuEnabled |  |
-| JIP | SetAddictionChance |  |
 | JIP | SetArmorClass |  |
 | JIP | SetArmorRCT |  |
 | JG | SetBookSkill |  |

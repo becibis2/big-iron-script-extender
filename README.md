@@ -15,14 +15,18 @@ status of all ~1,450 JIP and JohnnyGuitar functions.
 
 ## Making a mod with Big Iron
 
-Big Iron 0.1.0 has **72 Papyrus functions**: 70 natives plus the script-level helpers
-`IsPMMJIPLinked` and `IsReady`. Of those, 58 port JIP LN / JohnnyGuitar NVSE functions and 14 are
-Big Iron additions:
-- weapon type, ammo get/set;
-- open-menu count, console ref, teammate count;
-- form flags, form type;
-- version info;
-- PMM JIP status and readiness.
+Big Iron 0.1.0 has **210 Papyrus functions**: 208 natives plus the script-level helpers
+`IsPMMJIPLinked` and `IsReady`. 184 of them port JIP LN / JohnnyGuitar NVSE functions (covering
+186 NVSE function names, since some JIP getters/setters fold into one trait function), and
+26 are Fallout 4 additions such as numeric game settings, form types, keyword lists, equip slots
+and PMM JIP status. The areas covered:
+- math, strings and regex, files, INI files and hashes;
+- forms, game settings, leveled lists, base containers, keywords;
+- weapons, ammo, projectiles, explosions;
+- ingestibles, books, destruction data, factions, races, magic effects;
+- references, inventories, menus;
+- aux variables and ref-map arrays, both saved in the co-save;
+- BMP and DDS file readers.
 
 1. Install Big Iron (it ships `Scripts\Source\User\BigIron.psc`, so the Creation Kit finds it).
 2. Call the functions as globals from any script: `BigIron.GetINIFloat("Main:fMult", "MyMod")`.

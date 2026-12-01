@@ -38,6 +38,12 @@ namespace BigIron::AuxVars
 		std::shared_mutex                         g_lock;
 		std::unordered_map<RE::TESFormID, VarMap> g_store;
 
+		std::vector<RecordHandler>& Handlers()
+		{
+			static std::vector<RecordHandler> handlers;
+			return handlers;
+		}
+
 		[[nodiscard]] bool IsTemporary(std::string_view a_name) { return !a_name.empty() && a_name.front() == '*'; }
 
 		const VarArray* Find(RE::TESFormID a_owner, std::string_view a_name)
@@ -144,6 +150,10 @@ namespace BigIron::AuxVars
 
 			std::uint32_t type = 0, version = 0, length = 0;
 			while (a_intfc->GetNextRecordInfo(type, version, length)) {
+				if (const auto h = std::ranges::find(Handlers(), type, &RecordHandler::type); h != Handlers().end()) {
+					h->load(a_intfc, version);
+					continue;
+				}
 				if (type != kRecordType || version != kRecordVersion) {
 					REX::WARN("AuxVars: skipping unknown record {:08X} v{}", type, version);
 					continue;
@@ -225,10 +235,84 @@ namespace BigIron::AuxVars
 
 		void OnRevert(const F4SE::SerializationInterface*)
 		{
-			std::unique_lock lock(g_lock);
-			g_store.clear();
+			{
+				std::unique_lock lock(g_lock);
+				g_store.clear();
+			}
+			for (const auto& h : Handlers()) {
+				h.revert();
+			}
+		}
+
+		void OnSaveAll(const F4SE::SerializationInterface* a_intfc)
+		{
+			OnSave(a_intfc);
+			for (const auto& h : Handlers()) {
+				h.save(a_intfc);
+			}
 		}
 	}
+
+	void AddRecordHandler(const RecordHandler& a_handler)
+	{
+		Handlers().push_back(a_handler);
+	}
+
+	bool WriteValue(const F4SE::SerializationInterface* a_intfc, const Value& a_value)
+	{
+		const auto t = static_cast<std::uint8_t>(a_value.index());
+		if (!Write(a_intfc, t)) {
+			return false;
+		}
+		switch (a_value.index()) {
+		case 0: return Write(a_intfc, std::get<0>(a_value));
+		case 1: return Write(a_intfc, std::get<1>(a_value));
+		default: return WriteString(a_intfc, std::get<2>(a_value));
+		}
+	}
+
+	bool ReadValue(const F4SE::SerializationInterface* a_intfc, Value& a_out)
+	{
+		std::uint8_t t = 0;
+		if (!Read(a_intfc, t)) {
+			return false;
+		}
+		switch (t) {
+		case 0:
+			{
+				float f = 0.0f;
+				if (!Read(a_intfc, f)) {
+					return false;
+				}
+				a_out = f;
+				return true;
+			}
+		case 1:
+			{
+				RE::TESFormID id = 0;
+				if (!Read(a_intfc, id)) {
+					return false;
+				}
+				const auto r = id ? a_intfc->ResolveFormID(id) : std::nullopt;
+				a_out = RE::TESFormID{ r.value_or(0) };
+				return true;
+			}
+		case 2:
+			{
+				std::string s;
+				if (!ReadString(a_intfc, s)) {
+					return false;
+				}
+				a_out = std::move(s);
+				return true;
+			}
+		default:
+			return false;
+		}
+	}
+
+	bool WriteName(const F4SE::SerializationInterface* a_intfc, const std::string& a_str) { return WriteString(a_intfc, a_str); }
+	bool ReadName(const F4SE::SerializationInterface* a_intfc, std::string& a_out) { return ReadString(a_intfc, a_out); }
 
 	void InstallSerialization()
 	{
@@ -238,7 +322,7 @@ namespace BigIron::AuxVars
 			return;
 		}
 		serialization->SetUniqueID(kUniqueID);
-		serialization->SetSaveCallback(OnSave);
+		serialization->SetSaveCallback(OnSaveAll);
 		serialization->SetLoadCallback(OnLoad);
 		serialization->SetRevertCallback(OnRevert);
 	}
