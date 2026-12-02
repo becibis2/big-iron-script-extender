@@ -25,6 +25,17 @@
 
 using namespace std::literals;
 
+// CommonLibF4 gives Actor no TYPE_ID of its own, so it inherits ObjectReference's and natives
+// that use Actor fail to bind.
+namespace RE::BSScript
+{
+	template <>
+	[[nodiscard]] constexpr std::uint32_t GetVMTypeID<RE::Actor>() noexcept
+	{
+		return static_cast<std::uint32_t>(kActor);
+	}
+}
+
 namespace BigIron
 {
 	inline constexpr auto SCRIPT_NAME = "BigIron"sv;

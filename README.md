@@ -15,7 +15,7 @@ status of all ~1,450 JIP and JohnnyGuitar functions.
 
 ## Making a mod with Big Iron
 
-Big Iron 0.1.0 has **210 Papyrus functions**: 208 natives plus the script-level helpers
+Big Iron 0.1.2 has **210 Papyrus functions**: 208 natives plus the script-level helpers
 `IsPMMJIPLinked` and `IsReady`. 184 of them port JIP LN / JohnnyGuitar NVSE functions (covering
 186 NVSE function names, since some JIP getters/setters fold into one trait function), and
 26 are Fallout 4 additions such as numeric game settings, form types, keyword lists, equip slots

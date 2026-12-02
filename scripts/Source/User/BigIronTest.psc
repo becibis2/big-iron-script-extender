@@ -49,7 +49,7 @@ Function Run() Global
 		Return
 	EndIf
 	String verStr = BigIron.GetVersionString()
-	Check(r, "GetVersionString", verStr == "0.1.0", verStr)
+	Check(r, "GetVersionString", verStr == "0.1.2", verStr)
 
 	; Required companion: PMM JIP F4SE.
 	Check(r, "IsPMMJIPLoaded", BigIron.IsPMMJIPLoaded())
@@ -378,8 +378,9 @@ Function TestContainers(Int[] r) Global
 		Check(r, "SetPickupSound round trip", BigIron.SetPickupSound(pistol, pick) && BigIron.GetPickupSound(pistol) == pick)
 		Check(r, "GetIsItem weapon", BigIron.GetIsItem(pistol) && BigIron.GetIsItem(ammoForm))
 		Check(r, "GetIsItem container/ref", !BigIron.GetIsItem(locker) && !BigIron.GetIsItem(Game.GetPlayer()))
-		Float len = BigIron.GetObjectDimensions(pistol, "Y")
-		Check(r, "GetObjectDimensions", len > 0.0 && BigIron.GetObjectDimensions(pistol, "Q") == 0.0, "Y = " + len)
+		; The 10mm record has empty bounds, so use the container.
+		Float len = BigIron.GetObjectDimensions(locker, "Z")
+		Check(r, "GetObjectDimensions", len > 0.0 && BigIron.GetObjectDimensions(pistol, "Q") == 0.0, "Z = " + len)
 	EndIf
 	Check(r, "IsArmorAddon false for weapon", !BigIron.IsArmorAddon(pistol))
 	; NPC records may carry no bounds, so this is informational.
@@ -437,9 +438,10 @@ Function TestCombat(Int[] r) Global
 	Ammo am = BigIron.GetWeaponAmmo(pistol)
 	Float dmg = BigIron.GetAmmoTraitNumeric(am, 0)
 	Note("INFO  10mm ammo damage trait = " + dmg + ", casing = " + BigIron.GetAmmoCasingModel(am))
-	Form snd = BigIron.GetWeaponSound(pistol, 0)
-	Check(r, "GetWeaponSound attack", snd != None, snd as String)
-	Check(r, "SetWeaponSound round trip", BigIron.SetWeaponSound(pistol, 0, snd) && BigIron.GetWeaponSound(pistol, 0) == snd)
+	; Guns get their attack sound from the receiver mod; slot 3 (dry fire) is on the record.
+	Form snd = BigIron.GetWeaponSound(pistol, 3)
+	Check(r, "GetWeaponSound dry fire", snd != None, snd as String)
+	Check(r, "SetWeaponSound round trip", BigIron.SetWeaponSound(pistol, 3, snd) && BigIron.GetWeaponSound(pistol, 3) == snd)
 	Int lvl = BigIron.GetWeaponDetectionSoundLevel(pistol)
 	Check(r, "GetWeaponDetectionSoundLevel", lvl >= 0 && lvl <= 4, "got " + lvl)
 	String model = BigIron.GetWeaponModel(pistol)

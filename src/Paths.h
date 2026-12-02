@@ -45,13 +45,18 @@ namespace BigIron::Paths
 			REX::WARN("Rejected absolute path \"{}\"", a_relative);
 			return std::nullopt;
 		}
-		const auto root = std::filesystem::weakly_canonical(GameRoot());
-		const auto full = std::filesystem::weakly_canonical(root / rel);
-		const auto [rootEnd, _] = std::mismatch(root.begin(), root.end(), full.begin(), full.end());
-		if (rootEnd != root.end()) {
-			REX::WARN("Rejected path outside the game folder \"{}\"", a_relative);
-			return std::nullopt;
+		// Purely by name: asking Windows for the real path would give MO2's mod or overwrite folder
+		// and reject every existing file. ':' covers drives and alternate streams; Windows drops
+		// trailing dots and spaces, so ".. " would also mean "..".
+		rel = rel.lexically_normal();
+		for (const auto& part : rel) {
+			const auto name = part.native();
+			const bool dots = !name.empty() && name.find_first_not_of(L". ") == std::wstring::npos && name != L".";
+			if (dots || name.find(L':') != std::wstring::npos) {
+				REX::WARN("Rejected path outside the game folder \"{}\"", a_relative);
+				return std::nullopt;
+			}
 		}
-		return full;
+		return (GameRoot() / rel).lexically_normal();
 	}
 }

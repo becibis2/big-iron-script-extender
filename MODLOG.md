@@ -2,6 +2,24 @@
 
 Facts learned while building Big Iron. Newest first.
 
+## 2026-12-02: 0.1.2, fixes from the in-game test
+
+Self-test in game: 163 of 163 passed.
+
+- First full in-game test found that forms returned as `Form` were refused ("Mismatched types") when
+  the game already held an object of a more exact type (a quest, the player). CommonLibF4 stores that
+  object's type; the game's own code stores the declared one. Fixed in src/RE/B/BSScriptUtil.h.
+- File and INI functions rejected every existing file under MO2, because weakly_canonical returned
+  the real folder (mods/overwrite). Sandbox now checks the path by name only.
+
+## 2026-12-02: 0.1.1, two CommonLibF4 fixes
+
+- The two `IVirtualMachine::CreateObject` overloads are declared in the wrong order in 5bf0ee9, so
+  returning a form with no script object yet called vtable slot 16 instead of 17 and could crash.
+  Found through a PMM JIP crash. Fixed by the corrected header copy in src/RE/B.
+- `Actor` inherits ObjectReference's TYPE_ID, so GetLifeState and GetCurrentAmmoRounds failed to
+  bind. Fixed by the GetVMTypeID<Actor> specialization in pch.h. Not tested in game.
+
 ## 2026-12-01: events
 
 - Events go out through F4SE's external-event registry
